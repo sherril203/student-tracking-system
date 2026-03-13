@@ -1,7 +1,7 @@
 const adminModel = require('../model/admin.model')
 const bcrypt = require('bcrypt')
 const tokengenerator = require('../middleware/token')
-const AdminRegister = async (res, req) => {
+const AdminRegister = async (req,res) => {
     try {
         const userdata = req.body
         const existdata = await adminModel.findOne({ email: userdata.email })
@@ -28,12 +28,12 @@ const LoginAdmin = async(req, res)=> {
         if (!existdata) {
             return res.status(400).send({ message: "already registered" })
         }
-        const matchedpassword = await bcrypt.compare(password, userdata.password)
+        const matchedpassword = await bcrypt.compare(password, existdata.password)
         if (!matchedpassword) {
             return res.status(400).send({ message: "invalid" })
         }
         const token = tokengenerator(existdata._id)
-         return res.status(200).send({ token,id:existdata_id,
+         return res.status(200).send({ token,id:existdata._id,
             message: "login successfully"})
     }
     catch (err) {

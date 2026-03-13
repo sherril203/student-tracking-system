@@ -33,7 +33,7 @@ const handleSubmit = async (e) => {
      localStorage.setItem("userId", userId)
    }
 
-   navigate('/')
+   navigate('/dashboard')
 
  } catch (err) {
    console.log("Login failed:", err)

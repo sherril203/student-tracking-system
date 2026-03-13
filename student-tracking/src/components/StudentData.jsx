@@ -25,7 +25,7 @@ const StudentData = () => {
          await axios.post(`${BACKEND_URL}/postdata`, data);
        setTimeout(()=>{
         navigate('/attendence')
-       },2000)
+       },1000)
        }
        catch(err){
         console.log('error',err)
@@ -36,7 +36,7 @@ const StudentData = () => {
     <div className='flex justify-center items-center min-h-screen px-4'>
         
         <form action="" className='border-2  rounded w-full max-w-md p-10' onSubmit={handleSubmit}>
-            <p className="text-center font-bold text-2xl">Student Data</p>
+            <p className="text-center font-bold text-2xl ">Student Data</p>
             <div className='flex flex-col mb-3'>
                 <label htmlFor="">Student id</label>
                 <input type="text" name="student_id" value={data.student_id} onChange={handleChange} className='border-2 p-2 w-full'/>
@@ -51,7 +51,13 @@ const StudentData = () => {
             </div>
              <div className='flex flex-col mb-3'>
                 <label htmlFor="">Status</label>
-                <input type="text" name="status" value={data.status} onChange={handleChange} className='border-2 p-2 w-full' />
+                <select name="status" value={data.status} onChange={handleChange} id="" className="border-2 p-2 w-full">
+                    <option value="select status">select status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Late">Late</option>
+                    <option value="Leave">Leave</option>
+                </select>
             </div>
              <div className='flex flex-col mb-3'>
                 <label htmlFor="">Marked By</label>

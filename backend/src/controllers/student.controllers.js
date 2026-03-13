@@ -23,8 +23,8 @@ return res.status(500).send({message:"data not found"})
 const  updateStudentdata=async(req,res)=>{
     try{
         const id=req.params.id
-        const updatedata=await attendenceModel.findByIdAndUpdate(id, req.body, {new:true})
-        return req.status(200).send({message:"data updated"})
+        const updatedata=await attendenceModel.findByIdAndUpdate(id, req.body)
+        return res.status(200).send({message:"data updated"})
     }
 catch(err){
 return res.status(500).send({message:"data not found"})
@@ -34,7 +34,7 @@ const  deleteStudentdata=async(req,res)=>{
     try{
         const id=req.params.id
         const deletedata=await attendenceModel.findByIdAndDelete(id)
-        return req.status(200).send({message:"data deleted"})
+        return res.status(200).send({message:"data deleted"})
     }
 catch(err){
 return res.status(500).send({message:"data not found"})

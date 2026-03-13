@@ -5,9 +5,6 @@ import { useNavigate } from 'react-router';
 import axios from "axios"
 const initialState = { email: "", username: "", password: "" }
 
-
-
-
 const SignUp = () => {
     const [formdata, setformdata] = useState(initialState)
       const navigate = useNavigate();
